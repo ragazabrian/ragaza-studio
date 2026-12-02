@@ -1,58 +1,44 @@
 /* ==========================================================================
-   Ragaza Studio — Design Tokens & Typography System
-   Inspired by obsidian dark editorial motion systems (#111 + #ff5f00)
+   Ragaza Studio — Exact Editorial Design Tokens & Fluid Type System
+   Mirrors vault.hyperiux.com: #111 dark, #f4f4f4 light, #ff5f00 primary, weight-400 display
    ========================================================================== */
 
 :root {
-  /* Core Palette */
+  --cvw: min(1vw, 15.36px);
+  --hx-vw: var(--cvw);
+
+  /* Exact Palette */
+  --background: #111111;
   --bg: #111111;
-  --bg-elevated: #161616;
-  --bg-surface: #1c1c1c;
-  --bg-grey: #272727;
-  --bg-light: #f4f4f4;
-  --ink-on-light: #1d1d1d;
-
-  /* Foreground & Neutrals */
+  --white: #ffffff;
+  --foreground: #ffffff;
   --fg: #ffffff;
+  --secondary: #d9d9d9;
   --fg-secondary: #d9d9d9;
-  --fg-muted: #a3a3a3;
-  --fg-subtle: #737373;
-  --border: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
-  --border-light: rgba(29, 29, 29, 0.14);
-
-  /* Brand Accent */
   --primary: #ff5f00;
   --primary-hover: #ff9253;
-  --primary-glow: rgba(255, 95, 0, 0.28);
-  --primary-soft: rgba(255, 95, 0, 0.12);
-
-  /* Semantic */
+  --primary-soft: rgba(255, 95, 0, 0.14);
+  --dark-card: #161616;
+  --bg-elevated: #161616;
+  --bg-surface: #1d1d1d;
+  --grey: #272727;
+  --light-grey: #939393;
+  --muted-on-dark: #d2d2d2;
+  --fg-muted: #a3a3a3;
+  --fg-subtle: #737373;
+  --light: #f4f4f4;
+  --ink: #1d1d1d;
+  --border: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-ink: rgba(17, 17, 17, 0.18);
+  --glass: rgba(110, 110, 110, 0.36);
   --success: #63d69a;
-  --success-strong: #1e8e50;
   --danger: #ff8a78;
-  --danger-strong: #d2412e;
-  --glass: rgba(22, 22, 22, 0.72);
-  --glass-light: rgba(110, 110, 110, 0.35);
 
   /* Typography */
-  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-  /* Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
-  --radius-pill: 9999px;
-
-  /* Shadows */
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 14px 40px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 28px 80px rgba(0, 0, 0, 0.75);
-  --shadow-glow: 0 0 40px rgba(255, 95, 0, 0.22);
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Motion */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -60,9 +46,13 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
   /* Layout */
-  --nav-h: 72px;
-  --container-max: 1360px;
-  --section-pad: clamp(4.5rem, 8vw, 8.5rem);
+  --nav-h: 76px;
+  --radius-xs: 4px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
 }
 
 *, *::before, *::after {
@@ -72,8 +62,8 @@
 }
 
 html {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--background);
+  color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.55;
@@ -85,8 +75,8 @@ html {
 
 body {
   min-height: 100svh;
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--background);
+  color: var(--foreground);
   overflow-x: hidden;
 }
 
@@ -95,39 +85,75 @@ body {
   color: #ffffff;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+img, svg, canvas { display: block; max-width: 100%; }
+
+/* Exact Fluid Editorial Typography Scale (Weight 400!) */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--cvw) * 6.4);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
 }
 
-button, input, textarea, select {
-  font: inherit;
-  color: inherit;
+.type-h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--cvw) * 4.6);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
-button {
-  background: none;
-  border: none;
-  cursor: pointer;
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--cvw) * 2.6);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
 }
 
-img, svg, canvas {
-  display: block;
-  max-width: 100%;
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: calc(var(--cvw) * 1.7);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+.type-body {
+  font-size: clamp(15px, calc(var(--cvw) * 1.05), 19px);
+  line-height: 1.65;
 }
-::-webkit-scrollbar-track {
-  background: #0d0d0d;
+
+.type-body-lg {
+  font-size: clamp(16px, calc(var(--cvw) * 1.15), 20px);
+  line-height: 1.55;
 }
-::-webkit-scrollbar-thumb {
-  background: #2f2f2f;
-  border-radius: 999px;
+
+.section-x {
+  padding-inline: calc(var(--cvw) * 4.5);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+
+@media (max-width: 1024px) {
+  .type-display { font-size: 8vw; }
+  .type-h1 { font-size: 5.5vw; }
+  .type-h2 { font-size: 3.4vw; }
+  .type-h3 { font-size: 2.3vw; }
+  .section-x { padding-inline: 6vw; }
 }
+
+@media (max-width: 640px) {
+  .type-display { font-size: min(12.5vw, 56px); }
+  .type-h1 { font-size: min(10.5vw, 42px); }
+  .type-h2 { font-size: min(6.5vw, 28px); }
+  .type-h3 { font-size: min(5vw, 20px); }
+  .section-x { padding-inline: 1.25rem; }
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0d0d0d; }
+::-webkit-scrollbar-thumb { background: #2f2f2f; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }

@@ -4,377 +4,356 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ragaza Studio — The Interaction Layer Your Website Is Missing.</title>
-  <meta name="description" content="Source-first interaction effects, motion systems, and creative frontend templates in pure HTML, CSS, JavaScript, and Python. Built by Ragaza Studio." />
+  <meta name="description" content="Source-first scroll systems, cursor effects, text reveals, page transitions, loaders, backgrounds, and Canvas/WebGL scenes. Built by Ragaza Studio in pure HTML, CSS, JS, and Python." />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
-  <!-- Session Preloader Curtain -->
+  <!-- Exact 3x3 Grid Square Wave Preloader -->
   <div class="preloader" id="rsPreloader" aria-hidden="true">
-    <div class="preloader-brand">
-      <img src="assets/favicon.svg" alt="" width="36" height="36" />
-      <span>Ragaza Studio</span>
+    <div class="grid-loader" role="status" aria-label="Loading Ragaza Studio">
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
+      <span></span><span></span><span></span>
     </div>
-    <div class="preloader-count"><span class="preloader-num">00</span><span>%</span></div>
-    <div class="preloader-bar-wrap"><div class="preloader-bar"></div></div>
+    <div class="preloader-label">Ragaza Studio Vault</div>
   </div>
 
   <div id="site-nav-mount"></div>
 
-  <main>
-    <!-- Hero Section -->
-    <section class="hero" id="top">
-      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-vignette" aria-hidden="true"></div>
+  <!-- HERO V3: Sticky Full-Bleed Interactive Canvas + Bottom Asymmetric Split -->
+  <main id="hero-v3" class="hero-v3">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-vignette" aria-hidden="true"></div>
 
-      <div class="container hero-content">
-        <span class="eyebrow">
-          <span class="dot"></span>
-          Ragaza Studio Vault v3 · Pure HTML · CSS · JS · Python
-        </span>
-
-        <h1 class="hero-title">
-          The Interaction Layer Your Website Is Missing<span class="period">.</span>
+    <div class="hero-v3-inner">
+      <div class="hero-v3-left">
+        <h1 class="type-display text-white">
+          The Interaction Layer Your Website Is <span class="gradient-text-animate">Missing</span><button id="easterEggOpen" type="button" class="easter-dot" title="Something's hiding here. Play Spot the Jank">.</button>
         </h1>
+      </div>
 
-        <p class="hero-subtitle">
-          Scroll systems, cursor effects, kinetic text reveals, page transitions, and 60fps canvas scenes—refined on real launches. Preview the moment you need, pull the source into your repo, and tune every curve.
+      <div class="hero-v3-right">
+        <p class="type-body-lg" style="color:var(--foreground);">
+          Source-first scroll systems, cursor effects, text reveals, page transitions, loaders, backgrounds, and WebGL/Canvas scenes in pure HTML, CSS, JavaScript, and Python. Installed as real files in your repo, not a dependency you rent.
         </p>
-
-        <div class="hero-cta-row">
-          <a href="effects.html" class="btn btn-primary btn-lg magnetic">
-            <span class="split-roll">Browse All Effects</span>
+        <div class="hero-btn-row">
+          <a href="docs.html" class="hx-btn btn-secondary">
+            <span class="split-roll">Read Docs</span>
           </a>
-          <a href="docs.html" class="btn btn-secondary btn-lg magnetic">
-            <span class="split-roll">Read Documentation</span>
+          <a href="effects.html" class="hx-btn btn-primary">
+            <span class="split-roll">Explore Effects</span>
           </a>
-          <button type="button" class="cli-pill" data-copy="python3 scripts/ragaza_cli.py init" data-copy-label="CLI command copied!">
-            <span class="prompt">$</span>
-            <span>python3 scripts/ragaza_cli.py init</span>
-            <span class="copy-status">Copy</span>
-          </button>
-        </div>
-
-        <nav class="hero-subnav" aria-label="Quick section jump">
-          <a href="#moments" class="active">180+ effects</a>
-          <a href="#workflow">Code you own</a>
-          <a href="#tuner">Tune everything</a>
-        </nav>
-
-        <div class="hero-metrics">
-          <div class="metric-item">
-            <strong>180<span class="text-primary">+</span></strong>
-            <span>Production motion moments</span>
-          </div>
-          <div class="metric-item">
-            <strong>70<span class="text-primary">+</span></strong>
-            <span>Free forever source effects</span>
-          </div>
-          <div class="metric-item">
-            <strong>0<span class="text-primary">kb</span></strong>
-            <span>Framework lock-in or TSX required</span>
-          </div>
-          <div class="metric-item">
-            <strong>60<span class="text-primary">fps</span></strong>
-            <span>GPU-accelerated &amp; GitHub Pages ready</span>
-          </div>
         </div>
       </div>
-    </section>
-
-    <!-- Infinite Category Marquee -->
-    <div class="marquee-wrap" aria-label="Effect categories">
-      <div class="marquee-track" id="categoryMarquee"></div>
     </div>
-
-    <!-- 3-Step Interactive Showcase -->
-    <section class="section" id="workflow">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow"><span class="dot"></span> Source-First Workflow</span>
-          <h2 class="section-title">Built for Teams Where the Frontend is the Brand<span class="text-primary">.</span></h2>
-          <p class="section-lead">
-            Preview the moment you need, install it with one command, then tune it in your own repository. It’s not a black box. It’s not another generic UI kit.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <!-- Step 01 -->
-          <article class="step-card reveal">
-            <span class="step-num">01 / DISCOVER</span>
-            <h3>Every moment, already built.</h3>
-            <p>Switch between live micro-interactions right here before dropping clean HTML, CSS, and JS into your project.</p>
-            <div class="step-demo-box">
-              <div id="step1Stage" style="height:140px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:10px;background:#111;"></div>
-              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem;">
-                <button type="button" class="pill-btn active" data-step1-demo="kinetic-matrix-reveal" style="padding:0.3rem 0.65rem;font-size:0.74rem;">Matrix</button>
-                <button type="button" class="pill-btn" data-step1-demo="phantom-image-trail" style="padding:0.3rem 0.65rem;font-size:0.74rem;">Trail</button>
-                <button type="button" class="pill-btn" data-step1-demo="spider-constellation" style="padding:0.3rem 0.65rem;font-size:0.74rem;">Web</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Step 02 -->
-          <article class="step-card reveal">
-            <span class="step-num">02 / INSTALL</span>
-            <h3>One command. Real files.</h3>
-            <p>Pull clean, readable files straight into your repo using our zero-dependency Python CLI—no hidden node_modules wrapper.</p>
-            <div class="step-demo-box">
-              <div class="mini-terminal" id="cliSimOutput">
-                <div class="line-cmd">$ python3 scripts/ragaza_cli.py add ribbon-drift</div>
-                <div class="line-dim">→ Resolving ragaza-studio/ribbon-drift...</div>
-                <div class="line-ok">✓ Created effects/ribbon-drift.html</div>
-                <div class="line-ok">✓ Created effects/ribbon-drift.css</div>
-                <div class="line-ok">✓ Created effects/ribbon-drift.js</div>
-                <div class="line-accent">Ready to preview on GitHub Pages.</div>
-              </div>
-              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem;">
-                <button type="button" class="pill-btn active" data-cli-sim="ribbon-drift" style="padding:0.3rem 0.65rem;font-size:0.74rem;">ribbon-drift</button>
-                <button type="button" class="pill-btn" data-cli-sim="rotation-slider" style="padding:0.3rem 0.65rem;font-size:0.74rem;">rotation-slider</button>
-                <button type="button" class="pill-btn" data-cli-sim="aperture-transition" style="padding:0.3rem 0.65rem;font-size:0.74rem;">aperture</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Step 03 -->
-          <article class="step-card reveal" id="tuner">
-            <span class="step-num">03 / CUSTOMIZE</span>
-            <h3>Your brand, your timing.</h3>
-            <p>Every easing curve, spring tension, and accent variable is exposed in plain CSS &amp; JS. Drag the sliders live:</p>
-            <div class="step-demo-box">
-              <div class="tuner-stage">
-                <div class="tuner-orb" id="tunerOrb"></div>
-              </div>
-              <div class="tuner-controls">
-                <label>
-                  <span>Scale <strong id="valScale">1.0x</strong></span>
-                  <input type="range" id="ctrlScale" min="0.6" max="1.6" step="0.05" value="1" />
-                </label>
-                <label>
-                  <span>Radius <strong id="valRadius">12px</strong></span>
-                  <input type="range" id="ctrlRadius" min="0" max="50" step="1" value="12" />
-                </label>
-                <label>
-                  <span>Rotate <strong id="valRotate">0°</strong></span>
-                  <input type="range" id="ctrlRotate" min="-180" max="180" step="5" value="0" />
-                </label>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Bento Grid: Why Ragaza Studio -->
-    <section class="section" style="padding-top:2rem;">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="eyebrow"><span class="dot"></span> Craft &amp; Engineering</span>
-          <h2 class="section-title">Good Motion is Harder Than it Looks<span class="text-primary">.</span></h2>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-span-3 reveal">
-            <div class="bento-icon">✦</div>
-            <div>
-              <h3>Motion identity, not decoration</h3>
-              <p>Every interaction in Ragaza Studio is choreographed around intent—guiding attention, expressing tactile feedback, and giving your product an unmistakable signature feel.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-span-3 reveal">
-            <div class="bento-icon">&lt;/&gt;</div>
-            <div>
-              <h3>Source code you own</h3>
-              <p>No proprietary runtime, no obfuscated bundles, and no mandatory TSX build step. Inspect, fork, and ship pure HTML, CSS, JavaScript, and Python directly in your GitHub repo.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-span-2 reveal">
-            <div class="bento-icon">⚡</div>
-            <div>
-              <h3>Dependency-honest</h3>
-              <p>Zero bloated third-party trees. Native Web APIs, IntersectionObserver, Canvas 2D, and GPU-composited transforms keep Lighthouse scores green.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-span-2 reveal">
-            <div class="bento-icon">◈</div>
-            <div>
-              <h3>Agency-grade creative frontend</h3>
-              <p>Built with the polish of award-winning studio launches—complete with reduced-motion guards, keyboard shortcuts, and mobile touch ergonomics.</p>
-            </div>
-          </article>
-
-          <article class="bento-card bento-span-2 reveal">
-            <div class="bento-icon">∞</div>
-            <div>
-              <h3>Free entry, clear upgrade</h3>
-              <p>Start immediately with 70+ open-source effects and templates. Upgrade to Pro only when you want advanced WebGL scenes and commercial agency kits.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Interactive Moments -->
-    <section class="section" id="moments">
-      <div class="container">
-        <div class="section-header reveal" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;max-width:none;gap:1.5rem;">
-          <div style="max-width:720px;">
-            <span class="eyebrow"><span class="dot"></span> Live Playable Demos</span>
-            <h2 class="section-title">Explore the Moments Your Website is Missing<span class="text-primary">.</span></h2>
-          </div>
-          <a href="effects.html" class="btn btn-secondary magnetic"><span class="split-roll">Open Full Vault →</span></a>
-        </div>
-
-        <div class="moments-grid" id="featuredMomentsGrid"></div>
-      </div>
-    </section>
-
-    <!-- Pricing Preview Section -->
-    <section class="section" id="pricing">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="eyebrow"><span class="dot"></span> Transparent Licensing</span>
-          <h2 class="section-title">Two Plans. Every Moment Covered<span class="text-primary">.</span></h2>
-          <p class="section-lead">Start free forever, or unlock the full Ragaza Studio Vault for unlimited client launches.</p>
-        </div>
-
-        <div style="text-align:center;" class="reveal">
-          <div class="billing-toggle" data-billing-toggle>
-            <button type="button" class="billing-btn active" data-plan="quarterly">Quarterly</button>
-            <button type="button" class="billing-btn" data-plan="yearly">Yearly <span class="text-primary" style="font-size:0.75rem;">-27%</span></button>
-            <button type="button" class="billing-btn" data-plan="lifetime">Lifetime</button>
-          </div>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="pricing-card reveal">
-            <div>
-              <span class="badge badge-free">Free Forever</span>
-              <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-top:0.85rem;">Starter</h3>
-              <p class="text-muted" style="font-size:0.9rem;margin-top:0.3rem;">For solo builders and open-source launches.</p>
-            </div>
-            <div>
-              <span class="price-amount">$0</span>
-              <span class="price-period">/forever</span>
-            </div>
-            <ul class="feature-list">
-              <li>70+ free source-first effects</li>
-              <li>Pure HTML, CSS, Vanilla JS &amp; Python CLI</li>
-              <li>GitHub Pages ready starter kit</li>
-              <li>Personal &amp; commercial usage</li>
-            </ul>
-            <a href="effects.html" class="btn btn-secondary magnetic"><span class="split-roll">Start Exploring</span></a>
-          </article>
-
-          <article class="pricing-card featured reveal">
-            <div>
-              <span class="badge badge-pro">Most Popular</span>
-              <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-top:0.85rem;">Pro</h3>
-              <p class="text-muted" style="font-size:0.9rem;margin-top:0.3rem;">Full access to all 180+ interaction effects.</p>
-            </div>
-            <div>
-              <span class="price-amount" data-price-quarterly="$27" data-price-yearly="$79" data-price-lifetime="$149">$27</span>
-              <span class="price-period" data-period-label>/quarter</span>
-            </div>
-            <ul class="feature-list">
-              <li>All 180+ interactive effects &amp; shaders</li>
-              <li>Scroll distortion, 3D sliders &amp; iris wipes</li>
-              <li>Full Python registry &amp; build scripts</li>
-              <li>Unlimited commercial client projects</li>
-              <li>Continuous new effect drops</li>
-            </ul>
-            <a href="pricing.html#checkout" class="btn btn-primary magnetic"><span class="split-roll">Upgrade to Pro</span></a>
-          </article>
-
-          <article class="pricing-card reveal">
-            <div>
-              <span class="badge badge-pro">Agency Suite</span>
-              <h3 style="font-family:var(--font-display);font-size:1.5rem;margin-top:0.85rem;">Pro +</h3>
-              <p class="text-muted" style="font-size:0.9rem;margin-top:0.3rem;">Everything in Pro plus complete multi-page templates &amp; team seats.</p>
-            </div>
-            <div>
-              <span class="price-amount" data-price-quarterly="$49" data-price-yearly="$139" data-price-lifetime="$249">$49</span>
-              <span class="price-period" data-period-label>/quarter</span>
-            </div>
-            <ul class="feature-list">
-              <li>Everything in Ragaza Studio Pro</li>
-              <li>All multi-page agency &amp; SaaS templates</li>
-              <li>Up to 10 team seats included</li>
-              <li>Priority Discord &amp; custom motion requests</li>
-            </ul>
-            <a href="pricing.html#checkout" class="btn btn-secondary magnetic"><span class="split-roll">Get Pro +</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-header centered reveal">
-          <span class="eyebrow"><span class="dot"></span> FAQ</span>
-          <h2 class="section-title">Questions, Answered<span class="text-primary">.</span></h2>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item open reveal">
-            <button type="button" class="faq-trigger">
-              <span>What is Ragaza Studio?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p>Ragaza Studio is a source-first interaction and motion library built in clean HTML5, CSS3, Vanilla JavaScript, and Python tooling. Every effect is inspectable, editable, and works natively on GitHub Pages without requiring React, TSX, or complex bundlers.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal">
-            <button type="button" class="faq-trigger">
-              <span>Can I preview and host Ragaza Studio directly on GitHub Pages?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p>Yes! Every page uses relative links, zero server-side build dependencies, a `.nojekyll` marker, and an included GitHub Actions Pages workflow (`.github/workflows/deploy.yml`). Push to `main` and your live interactive preview publishes automatically.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal">
-            <button type="button" class="faq-trigger">
-              <span>Why no TSX files?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p>Standard HTML, CSS, and Vanilla JS run in every browser with zero transpilation, instant loading, and universal compatibility—whether your backend is Python (Flask/FastAPI/Django), Go, PHP, Ruby, or static GitHub Pages.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item reveal">
-            <button type="button" class="faq-trigger">
-              <span>How do I customize timing, colors, and physics?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <p>All design tokens live in `css/tokens.css` (`--primary`, `--ease-out-expo`, `--bg`), and every effect in the Vault opens a live interactive Playground where you can test speed, accent colors, and copy the exact HTML, CSS, JS, or Python snippet.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
+
+  <!-- Section 0: Tech Stack Strip -->
+  <section class="stack-strip section-x" aria-label="Supported stack">
+    <div class="container stack-strip-inner" style="padding-inline:0;">
+      <span class="mono" style="font-size:0.78rem;color:var(--light-grey);text-transform:uppercase;letter-spacing:0.08em;">Built for pure web standards</span>
+      <div class="stack-items">
+        <span>HTML5</span>
+        <span>CSS3 Motion</span>
+        <span>Vanilla JavaScript</span>
+        <span>Canvas &amp; WebGL</span>
+        <span>Python CLI</span>
+        <span>GitHub Pages Ready</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: #why — LIGHT BAND (#f4f4f4) -->
+  <section id="why" class="band-light section-x">
+    <div class="container" style="padding-inline:0;">
+      <div class="why-header reveal">
+        <h2 class="type-h1" style="max-width:15ch;color:var(--ink);">
+          Built for Teams Where the Frontend is the Brand<span class="text-primary">.</span>
+        </h2>
+        <div class="why-tabs" role="tablist" aria-label="Vault pillars">
+          <button type="button" class="why-tab active" data-why-tab="0" role="tab" aria-selected="true">180+ effects</button>
+          <button type="button" class="why-tab" data-why-tab="1" role="tab" aria-selected="false">Code you own</button>
+          <button type="button" class="why-tab" data-why-tab="2" role="tab" aria-selected="false">Tune everything</button>
+        </div>
+      </div>
+
+      <div class="why-stage-grid reveal">
+        <div class="why-copy-card">
+          <div>
+            <span class="mono text-primary" id="whyStepNum" style="font-size:0.8rem;">01 / 03</span>
+            <h3 class="type-h2" id="whyTitle" style="margin-top:0.75rem;color:var(--ink);">Every moment, already built.</h3>
+            <p class="type-body" id="whyDesc" style="margin-top:1rem;color:#4a4a4a;">
+              Browse scroll reveals, magnetic cursors, kinetic typography, and 60fps canvas scenes refined across real client launches. Interact with any effect live before dropping it into your repository.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.25rem;border-top:1px solid rgba(17,17,17,0.1);">
+            <span class="mono" style="font-size:0.78rem;color:#666;">Zero TSX · Zero Lock-In</span>
+            <a href="effects.html" class="hx-btn btn-dark btn-sm"><span class="split-roll">Open Vault</span></a>
+          </div>
+        </div>
+
+        <div class="why-dark-stage" id="whyStageContainer">
+          <!-- Populated dynamically by js/home.js based on active tab -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: #explain-vault — Scroll-Scrubbed Word-by-Word Text Reveal -->
+  <section id="explain-vault" class="explain-section section-x">
+    <div class="container" style="padding-inline:0;">
+      <h2 class="type-h2 scrub-text" id="scrubParagraph">
+        Scroll systems, cursor effects, text reveals, page transitions, and WebGL scenes, refined on real client launches. Preview the moment you need, install it with one command, then tune it in your own repo. It’s not a black box. It’s not another UI kit.
+      </h2>
+    </div>
+  </section>
+
+  <!-- Section 3: #problem-fixes — Good Motion is Harder Than it Looks -->
+  <section id="problem-fixes" class="band-dark section-x">
+    <div class="container" style="padding-inline:0;">
+      <div class="pf-header reveal">
+        <h2 class="type-h1">
+          Good Motion is <span class="text-primary">Harder</span> Than it Looks
+        </h2>
+        <p class="type-body" style="color:var(--secondary);">
+          Anyone can add a fade. What’s hard is everything around it. Get timing, restraint, or performance wrong, and the moment meant to impress becomes the reason the site feels worse. Ragaza Studio is engineered around that discipline by default, not as an afterthought.
+        </p>
+      </div>
+
+      <div class="pf-table-head">
+        <span>The Risks</span>
+        <span>What Ragaza Fixes</span>
+        <span style="text-align:right;">Discipline</span>
+      </div>
+
+      <div id="pfRows">
+        <div class="pf-row active">
+          <div class="pf-risk">Dropped Frames</div>
+          <div class="pf-fix">Precise timing and GPU-composited transforms tuned against actual hardware.</div>
+          <span class="pf-tag">Timing</span>
+        </div>
+        <div class="pf-row">
+          <div class="pf-risk">Motion Noise</div>
+          <div class="pf-fix">Motion that supports editorial hierarchy and content, never distracts from it.</div>
+          <span class="pf-tag">Restraint</span>
+        </div>
+        <div class="pf-row">
+          <div class="pf-risk">Device Motion Off</div>
+          <div class="pf-fix">Respects <code>prefers-reduced-motion</code>, coarse touch pointers, and keyboard navigation automatically.</div>
+          <span class="pf-tag">Accessibility</span>
+        </div>
+        <div class="pf-row">
+          <div class="pf-risk">Black-Box Lock-In</div>
+          <div class="pf-fix">Clean HTML, CSS, Vanilla JS, and Python files living right inside your own GitHub repo.</div>
+          <span class="pf-tag">Ownership</span>
+        </div>
+        <div class="pf-row">
+          <div class="pf-risk">Inconsistent Easing</div>
+          <div class="pf-fix">Unified spring curves, fluid typography scale, and shared design tokens across every page.</div>
+          <span class="pf-tag">System</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: #explore-the-effects — Centered Showcase -->
+  <section id="explore-the-effects" class="band-dark section-x" style="text-align:center;border-top:1px solid rgba(255,255,255,0.08);">
+    <div class="container" style="padding-inline:0;">
+      <h2 class="type-h1 reveal" style="max-width:16ch;margin-inline:auto;">
+        Explore the Moments Your Website is Missing<span class="text-primary">.</span>
+      </h2>
+      <p class="type-body reveal" style="color:var(--fg-muted);max-width:560px;margin:1.25rem auto 0;">
+        Every card below is live right in the browser. Click any moment to inspect its full Playground and copy pure HTML, CSS, JS, or Python code.
+      </p>
+
+      <div class="moments-grid" id="featuredMomentsGrid"></div>
+
+      <div style="margin-top:3.25rem;">
+        <a href="effects.html" class="hx-btn btn-primary btn-lg">
+          <span class="split-roll">Browse All Effects</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: #pricing — LIGHT BAND (#f4f4f4) Exact 2-Card Pro & Pro+ -->
+  <section id="pricing" class="band-light section-x">
+    <div class="container" style="padding-inline:0;">
+      <div class="pricing-top reveal">
+        <h2 class="type-h1" style="max-width:12ch;color:var(--ink);">
+          Two Plans. Every Moment Covered<span class="text-primary">.</span>
+        </h2>
+        <div class="billing-toggle" data-billing-toggle>
+          <button type="button" class="billing-btn active" data-plan="quarterly">Quarterly</button>
+          <button type="button" class="billing-btn" data-plan="yearly">Yearly · Save 27%</button>
+        </div>
+      </div>
+
+      <div class="pricing-two-col reveal">
+        <!-- Left Card: Light PRO -->
+        <article class="plan-light">
+          <div>
+            <h3 class="type-h2" style="text-transform:uppercase;">Pro</h3>
+            <p style="color:#555;margin-top:0.35rem;">For developers shipping polished interfaces</p>
+          </div>
+          <div>
+            <span class="plan-price" data-price-quarterly="$9" data-price-yearly="$6.60">$9</span>
+            <span style="color:#666;">/mo</span>
+            <span class="mono" style="display:block;font-size:0.76rem;color:#777;margin-top:0.35rem;" data-billed-note>Billed $27 quarterly</span>
+          </div>
+          <ul class="plan-list">
+            <li>Every interactive component in the Ragaza Studio Vault</li>
+            <li>Pure HTML, CSS, Vanilla JS &amp; Python CLI installs</li>
+            <li>Template credits on yearly billing</li>
+            <li>Code you own forever · unlimited commercial use</li>
+          </ul>
+          <a href="pricing.html#checkout" class="hx-btn btn-dark btn-lg" style="width:100%;">
+            <span class="split-roll">Start Pro</span>
+          </a>
+        </article>
+
+        <!-- Right Card: Obsidian PRO + -->
+        <article class="plan-dark">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+            <h3 class="type-h2" style="text-transform:uppercase;">Pro <span class="text-primary">+</span></h3>
+            <span class="badge badge-pro">Most Complete</span>
+          </div>
+          <p style="color:var(--secondary);margin-top:-1.2rem;">For builders and studios who ship whole sites</p>
+          <div>
+            <span class="plan-price" data-price-quarterly="$16" data-price-yearly="$11.60">$16</span>
+            <span style="color:var(--light-grey);">/mo</span>
+            <span class="mono" style="display:block;font-size:0.76rem;color:var(--light-grey);margin-top:0.35rem;" data-billed-note-plus>Billed $49 quarterly</span>
+          </div>
+          <ul class="plan-list">
+            <li><strong>Everything</strong>: every effect &amp; the full template catalogue</li>
+            <li>1 full studio template credit every quarter</li>
+            <li>Priority access to new WebGL &amp; Canvas drops</li>
+            <li>Code you own forever · commercial &amp; agency use</li>
+          </ul>
+          <a href="pricing.html#checkout" class="hx-btn btn-primary btn-lg" style="width:100%;">
+            <span class="split-roll">Get Pro+</span>
+          </a>
+        </article>
+      </div>
+
+      <div class="pricing-trust-bar">
+        <span>■ Cancel anytime</span>
+        <span>■ Installed code stays in your projects forever</span>
+        <span>■ 70+ effects free with zero credit card</span>
+        <span>■ GitHub Pages ready out of the box</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: #faq — LIGHT BAND (#f4f4f4) Hairline Accordion -->
+  <section id="faq" class="band-light section-x" style="padding-top:2rem;">
+    <div class="container" style="padding-inline:0;">
+      <h2 class="type-h1 reveal" style="text-align:center;color:var(--ink);margin-bottom:clamp(2.5rem,5vw,4.5rem);">
+        Questions, Answered<span class="text-primary">.</span>
+      </h2>
+
+      <div class="faq-list-light">
+        <div class="faq-item open">
+          <button type="button" class="faq-trigger">
+            <h3 class="type-h3">What is Ragaza Studio?</h3>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Ragaza Studio is a source-first interaction and motion library built in clean HTML5, CSS3, Vanilla JavaScript, and Python tooling. Every effect installs as real editable files in your repo so you own the motion identity end-to-end.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <h3 class="type-h3">How does Ragaza Studio fit with my existing stack?</h3>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Because every effect is authored in standard HTML, CSS, and Vanilla JS (with zero TSX or framework lock-in), it drops straight into static GitHub Pages sites, Python Flask/FastAPI/Django templates, or any modern web frontend.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <h3 class="type-h3">Why use Ragaza Studio if I already write custom animations?</h3>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>You skip weeks of tuning inertia damping, canvas DPR clamping, resize listeners, touch fallbacks, and reduced-motion accessibility—while still owning 100% of the source code to customize any curve.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <h3 class="type-h3">Do I own the code?</h3>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Yes. Every snippet and file you copy or pull via the Python CLI lives directly in your repository forever—even if you never upgrade or later cancel.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <h3 class="type-h3">Will these effects hurt performance?</h3>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>No. Animations stick to GPU-composited transforms, pause automatically when browser tabs are hidden, cap canvas devicePixelRatio at 2, and require zero heavy runtime bundles.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-trigger">
+            <h3 class="type-h3">Does Ragaza Studio support reduced motion?</h3>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-panel-inner">
+              <p>Yes. All canvas loops, preloader animations, and magnetic cursors automatically respect <code>prefers-reduced-motion: reduce</code> and disable custom cursor overlays on touch devices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Easter Egg Mini-Game Modal: Spot the Jank -->
+  <div class="modal-backdrop" id="jankModal">
+    <div class="cmd-dialog" style="padding:2rem;max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <span class="badge badge-pro">Easter Egg · Spot the Jank</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="jankClose">✕</button>
+      </div>
+      <h2 class="type-h3" style="margin-bottom:0.5rem;">Which orb is running at smooth 60fps?</h2>
+      <p style="font-size:0.88rem;color:var(--fg-muted);margin-bottom:1.25rem;">Click the janky (stuttering) box to score! Score: <strong id="jankScore" class="text-primary">0</strong></p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;" id="jankArena">
+        <button type="button" id="jankBoxA" style="height:130px;border-radius:14px;background:#0c0c0c;border:1px solid var(--border);position:relative;overflow:hidden;">
+          <span class="jank-orb" style="position:absolute;top:50%;left:20px;width:26px;height:26px;margin-top:-13px;background:var(--primary);border-radius:6px;"></span>
+          <span class="mono" style="position:absolute;bottom:8px;left:12px;font-size:0.72rem;color:#777;">TRACK A</span>
+        </button>
+        <button type="button" id="jankBoxB" style="height:130px;border-radius:14px;background:#0c0c0c;border:1px solid var(--border);position:relative;overflow:hidden;">
+          <span class="jank-orb" style="position:absolute;top:50%;left:20px;width:26px;height:26px;margin-top:-13px;background:#ffffff;border-radius:6px;"></span>
+          <span class="mono" style="position:absolute;bottom:8px;left:12px;font-size:0.72rem;color:#777;">TRACK B</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <div id="site-footer-mount"></div>
 

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Ragaza Studio — Core Shell, Navigation, Cursor, Cmd+K, Reveal & Utilities
+   Ragaza Studio — Core Shell, Floating Glass Nav, Sound Engine, Cursor, Cmd+K
    ========================================================================== */
 
 window.Ragaza = (function () {
@@ -11,6 +11,26 @@ window.Ragaza = (function () {
     { href: 'community.html', label: 'Community' },
     { href: 'blog.html', label: 'Blog' }
   ];
+
+  let soundEnabled = localStorage.getItem('ragaza_sound') === 'on';
+  let audioCtx = null;
+
+  function playClickSound(freq = 540) {
+    if (!soundEnabled) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.06);
+    } catch (_) {}
+  }
 
   function currentPage() {
     const p = window.location.pathname.split('/').pop();
@@ -40,6 +60,7 @@ window.Ragaza = (function () {
   }
 
   function copyText(text, label) {
+    playClickSound(680);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => toast(label || 'Copied to clipboard'));
     } else {
@@ -57,19 +78,18 @@ window.Ragaza = (function () {
     const page = currentPage();
     const user = localStorage.getItem('ragaza_user');
 
-    // Navbar
+    // Floating Glassmorphic Pill Navbar
     const navMount = document.getElementById('site-nav-mount');
     if (navMount) {
       navMount.innerHTML = `
         <header class="site-nav" id="siteNav">
           <div class="nav-inner">
             <a href="index.html" class="brand-logo" aria-label="Ragaza Studio Home">
-              <img src="assets/favicon.svg" alt="Ragaza Studio Logo" width="32" height="32" />
+              <img src="assets/favicon.svg" alt="Ragaza Studio" width="26" height="26" />
               <span>Ragaza Studio</span>
-              <span class="studio-tag">Vault</span>
             </a>
 
-            <nav aria-label="Main navigation">
+            <nav class="nav-pill-group" aria-label="Main navigation">
               <ul class="nav-links">
                 ${NAV_ITEMS.map((item) => `
                   <li>
@@ -82,11 +102,14 @@ window.Ragaza = (function () {
             </nav>
 
             <div class="nav-actions">
+              <button type="button" class="sound-btn ${soundEnabled ? 'on' : ''}" id="soundToggleBtn" title="Toggle UI micro-sounds">
+                <span class="sound-bars"><i></i><i></i><i></i></span>
+                <span>${soundEnabled ? 'SFX On' : 'SFX'}</span>
+              </button>
               <button type="button" class="cmd-trigger" id="cmdTriggerBtn" title="Search Ragaza Studio">
-                <span>Search vault...</span>
                 <span class="kbd">⌘K</span>
               </button>
-              <a href="signin.html" class="btn btn-sm ${user ? 'btn-secondary' : 'btn-primary'} magnetic">
+              <a href="signin.html" class="hx-btn btn-sm btn-primary">
                 <span class="split-roll">${user ? user : 'Sign In'}</span>
               </a>
               <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
@@ -102,33 +125,35 @@ window.Ragaza = (function () {
         </div>`;
     }
 
-    // Footer
+    // Editorial Dark Footer
     const footerMount = document.getElementById('site-footer-mount');
     if (footerMount) {
       footerMount.innerHTML = `
-        <footer class="site-footer">
-          <div class="container">
-            <div class="footer-cta reveal">
-              <span class="eyebrow"><span class="dot"></span> Source-First Motion System</span>
-              <h2 style="margin-top:1.25rem;">Build the Interaction Layer Your Website Is Missing<span class="text-primary">.</span></h2>
-              <p class="section-lead" style="max-width:560px;margin:0 auto 2rem;">
-                Pure HTML, CSS, Vanilla JavaScript, and Python tooling. Zero black-box lock-in, GitHub Pages ready out of the box.
-              </p>
-              <div class="hero-cta-row" style="justify-content:center;margin-bottom:0;">
-                <a href="effects.html" class="btn btn-primary btn-lg magnetic"><span class="split-roll">Browse All Effects</span></a>
-                <a href="pricing.html" class="btn btn-secondary btn-lg magnetic"><span class="split-roll">Upgrade to Pro</span></a>
+        <footer class="site-footer section-x">
+          <div class="container" style="padding-inline:0;">
+            <div class="footer-cta-block reveal">
+              <div>
+                <h2 class="type-h1" style="max-width:14ch;">
+                  Build the Interaction Layer Your Website is Missing<span class="text-primary">.</span>
+                </h2>
+                <p class="mono" style="font-size:0.82rem;color:var(--light-grey);margin-top:1rem;">
+                  70+ effects free, forever. No credit card.
+                </p>
               </div>
-              <p class="mono" style="font-size:0.78rem;color:var(--fg-muted);margin-top:1.25rem;">70+ effects free, forever. No credit card required.</p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.85rem;">
+                <a href="effects.html" class="hx-btn btn-primary btn-lg"><span class="split-roll">Browse All Effects</span></a>
+                <a href="pricing.html" class="hx-btn btn-secondary btn-lg"><span class="split-roll">Upgrade to Pro</span></a>
+              </div>
             </div>
 
             <div class="footer-grid">
               <div>
-                <a href="index.html" class="brand-logo" style="margin-bottom:1rem;">
-                  <img src="assets/favicon.svg" alt="Ragaza Studio" width="32" height="32" />
+                <a href="index.html" style="display:inline-flex;align-items:center;gap:0.65rem;font-family:var(--font-display);font-size:1.15rem;margin-bottom:1rem;">
+                  <img src="assets/favicon.svg" alt="Ragaza Studio" width="28" height="28" style="border-radius:6px;" />
                   <span>Ragaza Studio</span>
                 </a>
-                <p style="font-size:0.9rem;color:var(--fg-muted);max-width:300px;line-height:1.6;">
-                  The source-first interaction library &amp; motion studio for creative developers, agencies, and product teams.
+                <p style="font-size:0.9rem;color:var(--light-grey);max-width:300px;line-height:1.6;">
+                  Source-first interaction effects, motion systems, and studio templates in pure HTML, CSS, Vanilla JS, and Python.
                 </p>
               </div>
               <div class="footer-col">
@@ -147,15 +172,15 @@ window.Ragaza = (function () {
                   <li><a href="docs.html#installation">Installation</a></li>
                   <li><a href="docs.html#cli">Python CLI</a></li>
                   <li><a href="docs.html#tuning">Motion Tuning</a></li>
-                  <li><a href="docs.html#github-pages">GitHub Pages Preview</a></li>
+                  <li><a href="docs.html#github-pages">GitHub Pages</a></li>
                 </ul>
               </div>
               <div class="footer-col">
                 <h4>Studio</h4>
                 <ul>
                   <li><a href="pricing.html">Pricing</a></li>
-                  <li><a href="community.html">Community Showcase</a></li>
-                  <li><a href="blog.html">Engineering Blog</a></li>
+                  <li><a href="community.html">Community</a></li>
+                  <li><a href="blog.html">Blog</a></li>
                   <li><a href="signin.html">Sign In</a></li>
                 </ul>
               </div>
@@ -172,22 +197,32 @@ window.Ragaza = (function () {
 
             <div class="footer-bottom">
               <span>© 2026 Ragaza Studio. All Rights Reserved.</span>
-              <span class="mono" style="font-size:0.76rem;">Press <span class="kbd">⌘K</span> to search · Press <span class="kbd">M</span> to toggle magnetic cursor</span>
+              <span class="mono" style="font-size:0.76rem;">Press <span class="kbd">⌘K</span> to search · Press <span class="kbd">M</span> to toggle cursor</span>
             </div>
           </div>
         </footer>`;
     }
 
-    // Split text animation enhancement
     document.querySelectorAll('.split-roll').forEach(enhanceSplitText);
 
-    // Navbar scroll state
-    const siteNav = document.getElementById('siteNav');
-    if (siteNav) {
-      const onScroll = () => siteNav.classList.toggle('scrolled', window.scrollY > 24);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+    // Sound toggle
+    const soundBtn = document.getElementById('soundToggleBtn');
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem('ragaza_sound', soundEnabled ? 'on' : 'off');
+        soundBtn.classList.toggle('on', soundEnabled);
+        soundBtn.querySelector('span:last-child').textContent = soundEnabled ? 'SFX On' : 'SFX';
+        if (soundEnabled) playClickSound(660);
+        toast(soundEnabled ? 'UI Sound Effects On' : 'UI Sound Effects Off');
+      });
     }
+
+    document.addEventListener('pointerenter', (e) => {
+      if (soundEnabled && e.target.closest && e.target.closest('a, button')) {
+        playClickSound(440);
+      }
+    }, true);
 
     // Mobile drawer
     const burger = document.getElementById('hamburgerBtn');
@@ -214,38 +249,21 @@ window.Ragaza = (function () {
 
     let mx = -100, my = -100, rx = -100, ry = -100;
     window.addEventListener('pointermove', (e) => {
-      mx = e.clientX;
-      my = e.clientY;
+      mx = e.clientX; my = e.clientY;
       dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
     }, { passive: true });
 
-    function loop() {
+    (function loop() {
       rx += (mx - rx) * 0.16;
       ry += (my - ry) * 0.16;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
       requestAnimationFrame(loop);
-    }
-    loop();
+    })();
 
     document.addEventListener('mouseover', (e) => {
-      const interactive = e.target.closest('a, button, input, .effect-card, .moment-card, .cli-pill');
-      document.body.classList.toggle('cursor-hover', Boolean(interactive));
+      document.body.classList.toggle('cursor-hover', Boolean(e.target.closest('a, button, input, .effect-card, .moment-card, .pf-row')));
     });
 
-    // Magnetic button pull
-    document.querySelectorAll('.magnetic').forEach((el) => {
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.2;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.2;
-        el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-      });
-      el.addEventListener('pointerleave', () => {
-        el.style.transform = '';
-      });
-    });
-
-    // Press M to toggle custom cursor
     window.addEventListener('keydown', (e) => {
       if (e.target.matches('input, textarea, select')) return;
       if (e.key.toLowerCase() === 'm' && !e.metaKey && !e.ctrlKey) {
@@ -254,16 +272,6 @@ window.Ragaza = (function () {
         document.body.classList.toggle('custom-cursor-active', enabled);
         toast(enabled ? 'Magnetic cursor enabled' : 'Magnetic cursor paused');
       }
-    });
-  }
-
-  function initSpotlightCards() {
-    document.querySelectorAll('.step-card, .bento-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        card.style.setProperty('--my', `${e.clientY - r.top}px`);
-      });
     });
   }
 
@@ -280,7 +288,7 @@ window.Ragaza = (function () {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     items.forEach((el) => obs.observe(el));
   }
 
@@ -327,7 +335,6 @@ window.Ragaza = (function () {
       const filtered = allItems.filter((item) =>
         item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
       ).slice(0, 12);
-
       results.innerHTML = filtered.length
         ? filtered.map((item, idx) => `
             <a href="${item.href}" class="cmd-item ${idx === 0 ? 'selected' : ''}">
@@ -337,23 +344,14 @@ window.Ragaza = (function () {
               </div>
               <span class="kbd">↵</span>
             </a>`).join('')
-        : `<div style="padding:1.5rem;text-align:center;color:var(--fg-muted);font-size:0.9rem;">No matches found for "${q}"</div>`;
+        : `<div style="padding:1.5rem;text-align:center;color:var(--fg-muted);font-size:0.9rem;">No matches for "${q}"</div>`;
     }
 
-    function open() {
-      modal.classList.add('open');
-      input.value = '';
-      render('');
-      setTimeout(() => input.focus(), 40);
-    }
-
-    function close() {
-      modal.classList.remove('open');
-    }
+    function open() { modal.classList.add('open'); input.value = ''; render(''); setTimeout(() => input.focus(), 40); }
+    function close() { modal.classList.remove('open'); }
 
     input.addEventListener('input', () => render(input.value));
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
-
     const trigger = document.getElementById('cmdTriggerBtn');
     if (trigger) trigger.addEventListener('click', open);
 
@@ -365,7 +363,6 @@ window.Ragaza = (function () {
         close();
       }
     });
-
     return open;
   }
 
@@ -376,6 +373,7 @@ window.Ragaza = (function () {
         const wasOpen = item.classList.contains('open');
         item.parentElement.querySelectorAll('.faq-item').forEach((el) => el.classList.remove('open'));
         if (!wasOpen) item.classList.add('open');
+        playClickSound(500);
       });
     });
   }
@@ -392,9 +390,11 @@ window.Ragaza = (function () {
           const val = el.dataset[`price${plan.charAt(0).toUpperCase() + plan.slice(1)}`];
           if (val !== undefined) el.textContent = val;
         });
-        document.querySelectorAll('[data-period-label]').forEach((el) => {
-          el.textContent = plan === 'quarterly' ? '/quarter' : plan === 'yearly' ? '/year' : 'one-time';
-        });
+        const n1 = document.querySelector('[data-billed-note]');
+        const n2 = document.querySelector('[data-billed-note-plus]');
+        if (n1) n1.textContent = plan === 'yearly' ? 'Billed $79 yearly' : 'Billed $27 quarterly';
+        if (n2) n2.textContent = plan === 'yearly' ? 'Billed $139 yearly' : 'Billed $49 quarterly';
+        playClickSound(600);
       });
     });
   }
@@ -402,24 +402,13 @@ window.Ragaza = (function () {
   function initPreloader() {
     const pre = document.getElementById('rsPreloader');
     if (!pre) return;
-    if (sessionStorage.getItem('ragaza_preloader_played') === '1') {
+    if (sessionStorage.getItem('ragaza_v3_loader') === '1') {
       pre.remove();
       return;
     }
-    const countEl = pre.querySelector('.preloader-num');
-    const barEl = pre.querySelector('.preloader-bar');
-    let p = 0;
-    const timer = setInterval(() => {
-      p = Math.min(100, p + Math.floor(Math.random() * 14 + 8));
-      if (countEl) countEl.textContent = String(p).padStart(2, '0');
-      if (barEl) barEl.style.width = `${p}%`;
-      if (p >= 100) {
-        clearInterval(timer);
-        sessionStorage.setItem('ragaza_preloader_played', '1');
-        setTimeout(() => pre.classList.add('done'), 180);
-        setTimeout(() => pre.remove(), 1100);
-      }
-    }, 45);
+    sessionStorage.setItem('ragaza_v3_loader', '1');
+    setTimeout(() => pre.classList.add('done'), 900);
+    setTimeout(() => pre.remove(), 1800);
   }
 
   let openCmdFn = () => {};
@@ -428,7 +417,6 @@ window.Ragaza = (function () {
     initPreloader();
     mountShell();
     initCursor();
-    initSpotlightCards();
     initScrollReveal();
     openCmdFn = initCommandPalette();
     initFaq();
@@ -439,10 +427,5 @@ window.Ragaza = (function () {
     });
   });
 
-  return {
-    toast,
-    copyText,
-    enhanceSplitText,
-    openCommandPalette: () => openCmdFn()
-  };
+  return { toast, copyText, enhanceSplitText, openCommandPalette: () => openCmdFn() };
 })();
