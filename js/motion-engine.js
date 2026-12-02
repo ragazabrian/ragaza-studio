@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
           start: 'top top',
           end: '+=150%',
           pin: true,
+          anticipatePin: 1,
           scrub: 0.4,
           onUpdate: (self) => {
             if (whyBar) whyBar.style.width = `${(self.progress * 100).toFixed(1)}%`;
@@ -83,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
           start: 'top top',
           end: '+=120%',
           pin: true,
+          anticipatePin: 1,
           scrub: 0.5,
           onUpdate: (self) => {
             const litCount = Math.floor(self.progress * scrubWords.length);
@@ -106,7 +108,9 @@ document.addEventListener('DOMContentLoaded', () => {
             start: 'top top',
             end: () => `+=${Math.max(900, getScrollAmt() * 1.15)}`,
             pin: true,
-            scrub: 0.9,
+            pinSpacing: true,
+            anticipatePin: 1,
+            scrub: 0.6,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               if (railBar) railBar.style.width = `${(self.progress * 100).toFixed(1)}%`;
@@ -114,6 +118,10 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       }
+
+      // Refresh ScrollTrigger once fonts & dynamic cards finish laying out
+      window.addEventListener('load', () => ScrollTrigger.refresh());
+      setTimeout(() => ScrollTrigger.refresh(), 250);
     });
 
     // Staggered Risk-vs-Fix Rows (All viewports)

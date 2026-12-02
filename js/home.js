@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.RagazaSelectWhyTab = selectWhyTab;
   selectWhyTab(0);
 
-  // 3. Section 2 (#explain-vault) — Scroll-Scrubbed Word-by-Word Reveal
+  // 3. Section 2 (#explain-vault) — Prepare words for ScrollTrigger / fallback scroll scrub
   const scrubEl = document.getElementById('scrubParagraph');
   if (scrubEl) {
     const words = scrubEl.textContent.trim().split(/\s+/);
@@ -126,16 +126,19 @@ document.addEventListener('DOMContentLoaded', () => {
     scrubEl.innerHTML = words
       .map((w) => `<span class="scrub-word ${accents.has(w) ? 'accent' : ''}">${w}</span>`)
       .join(' ');
-    const spans = [...scrubEl.querySelectorAll('.scrub-word')];
-    const onScroll = () => {
-      const r = scrubEl.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const progress = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (r.height + vh * 0.35)));
-      const litCount = Math.floor(progress * spans.length);
-      spans.forEach((sp, i) => sp.classList.toggle('lit', i <= litCount));
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    // Only use native scroll fallback if GSAP ScrollTrigger is NOT loaded
+    if (typeof window.ScrollTrigger === 'undefined') {
+      const spans = [...scrubEl.querySelectorAll('.scrub-word')];
+      const onScroll = () => {
+        const r = scrubEl.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const progress = Math.max(0, Math.min(1, (vh * 0.82 - r.top) / (r.height + vh * 0.35)));
+        const litCount = Math.floor(progress * spans.length);
+        spans.forEach((sp, i) => sp.classList.toggle('lit', i <= litCount));
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
   }
 
   // 4. Section 3 (#problem-fixes) — Interactive Row Selection
