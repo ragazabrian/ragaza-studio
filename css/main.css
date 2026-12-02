@@ -1025,6 +1025,42 @@ body.cursor-hover .rs-cursor-ring { width: 52px; height: 52px; margin: -26px 0 0
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo); }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
+/* Live Telemetry HUD Pill (FPS & Scroll Progress) */
+.rs-hud {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 6px;
+  background: rgba(17, 17, 17, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.8);
+  pointer-events: none;
+}
+.hud-dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); }
+.hud-sep { opacity: 0.45; }
+
+/* Circular Aperture Page Transition Veil */
+.rs-page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: #111111;
+  pointer-events: none;
+  clip-path: circle(0% at var(--cx, 50%) var(--cy, 50%));
+  transition: clip-path 0.36s var(--ease-in-out-quart);
+}
+.rs-page-veil.closing {
+  clip-path: circle(150% at var(--cx, 50%) var(--cy, 50%));
+}
+
 @media (max-width: 1024px) {
   .nav-pill-group, .cmd-trigger { display: none; }
   .hamburger { display: inline-flex; }

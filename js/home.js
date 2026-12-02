@@ -4,10 +4,14 @@
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Hero Interactive Shader Canvas
+  // 1. Hero Interactive 3D WebGL Shader Sculpture (with 2D Canvas fallback)
   const heroCanvas = document.getElementById('heroCanvas');
-  if (heroCanvas && window.RagazaDemos) {
-    window.RagazaDemos.mountHeroCanvas(heroCanvas);
+  if (heroCanvas) {
+    if (window.RagazaWebGL) {
+      window.RagazaWebGL.mountHero3D(heroCanvas);
+    } else if (window.RagazaDemos) {
+      window.RagazaDemos.mountHeroCanvas(heroCanvas);
+    }
   }
 
   // 2. Section 1 (#why) — Interactive 3-Tab Dark Stage inside Light Band
