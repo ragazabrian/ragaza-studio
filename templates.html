@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templates — Ragaza Studio</title>
+  <meta name="description" content="Production-ready multi-page website templates built by Ragaza Studio in pure HTML, CSS, JavaScript, and Python." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span> Full Multi-Page Kits</span>
+        <h1 class="section-title" style="font-size:clamp(2.4rem,5vw,4.2rem);margin-top:1rem;">
+          Ship-Ready Studio Templates<span class="text-primary">.</span>
+        </h1>
+        <p class="section-lead" style="max-width:680px;">
+          Complete creative agency, SaaS, portfolio, and commerce architectures pre-wired with Ragaza Studio motion systems and GitHub Pages workflows.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="templates-grid" id="templatesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Live Responsive Viewport Preview Modal -->
+  <div class="modal-backdrop" id="tplModal">
+    <div class="playground-dialog" style="max-width:960px;">
+      <div class="playground-head">
+        <div>
+          <h2 id="tplModalTitle" style="font-family:var(--font-display);font-size:1.3rem;">Template Preview</h2>
+          <span class="mono text-muted" id="tplModalSub" style="font-size:0.78rem;"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <button type="button" class="pill-btn active" data-vp="100%">Desktop</button>
+          <button type="button" class="pill-btn" data-vp="768px">Tablet</button>
+          <button type="button" class="pill-btn" data-vp="390px">Mobile</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tplCloseBtn">✕</button>
+        </div>
+      </div>
+      <div style="padding:1.5rem;background:#0a0a0a;display:flex;justify-content:center;overflow:auto;">
+        <div id="tplViewport" style="width:100%;max-width:100%;min-height:420px;border-radius:16px;border:1px solid var(--border);background:#121212;padding:2rem;transition:width 0.35s var(--ease-out-expo);display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:1rem;">
+            <strong id="tplBrand" style="font-family:var(--font-display);font-size:1.15rem;"></strong>
+            <div id="tplPagesNav" style="display:flex;gap:0.75rem;font-size:0.82rem;color:var(--fg-muted);flex-wrap:wrap;"></div>
+          </div>
+          <div>
+            <span class="eyebrow"><span class="dot"></span> Live Interactive Layout Preview</span>
+            <h3 id="tplHeroHeading" style="font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.6rem);margin-top:1rem;line-height:1.08;"></h3>
+            <p id="tplHeroDesc" class="text-muted" style="margin-top:0.75rem;max-width:520px;"></p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:1rem;">
+            <div id="tplStackBadges" style="display:flex;gap:0.45rem;flex-wrap:wrap;"></div>
+            <a href="pricing.html" class="btn btn-primary btn-sm">Unlock Template</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('templatesGrid');
+      const modal = document.getElementById('tplModal');
+      const vp = document.getElementById('tplViewport');
+
+      grid.innerHTML = window.RagazaData.templates.map((t) => `
+        <article class="template-card">
+          <div class="template-mockup" style="background:radial-gradient(circle at 80% 20%, ${t.accent}33, #0b0b0b 70%);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="mono" style="font-size:0.74rem;color:${t.accent};">${t.category}</span>
+              <span class="badge ${t.tier === 'free' ? 'badge-free' : 'badge-pro'}">${t.tier}</span>
+            </div>
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:2rem;letter-spacing:-0.03em;">${t.name}</h2>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.75rem;">
+                ${t.pages.map((p) => `<span class="kbd">${p}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+          <div style="padding:1.5rem;display:flex;flex-direction:column;gap:1rem;flex:1;">
+            <p class="text-muted" style="font-size:0.92rem;">${t.desc}</p>
+            <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+              <span class="mono text-muted" style="font-size:0.76rem;">${t.stack.join(' · ')}</span>
+              <button type="button" class="btn btn-secondary btn-sm" data-preview-tpl="${t.id}">Live Preview</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preview-tpl]');
+        if (!btn) return;
+        const t = window.RagazaData.templates.find((x) => x.id === btn.dataset.previewTpl);
+        if (!t) return;
+        document.getElementById('tplModalTitle').textContent = t.name;
+        document.getElementById('tplModalSub').textContent = `${t.category} · ${t.pages.length} linked pages`;
+        document.getElementById('tplBrand').textContent = `${t.name} — Ragaza Studio`;
+        document.getElementById('tplPagesNav').innerHTML = t.pages.map((p) => `<span>${p}</span>`).join('');
+        document.getElementById('tplHeroHeading').textContent = `Crafted Motion Architecture for ${t.category}.`;
+        document.getElementById('tplHeroDesc').textContent = t.desc;
+        document.getElementById('tplStackBadges').innerHTML = t.stack.map((s) => `<span class="kbd">${s}</span>`).join('');
+        vp.style.width = '100%';
+        modal.classList.add('open');
+      });
+
+      document.querySelectorAll('[data-vp]').forEach((b) => {
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-vp]').forEach((x) => x.classList.toggle('active', x === b));
+          vp.style.width = b.dataset.vp;
+        });
+      });
+
+      document.getElementById('tplCloseBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>

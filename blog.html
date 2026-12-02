@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — Ragaza Studio</title>
+  <meta name="description" content="Motion engineering notes, creative frontend architecture, and performance deep-dives from Ragaza Studio." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span> Journal &amp; Engineering</span>
+        <h1 class="section-title" style="font-size:clamp(2.4rem,5vw,4.2rem);margin-top:1rem;">
+          Ragaza Studio Blog<span class="text-primary">.</span>
+        </h1>
+        <p class="section-lead" style="max-width:640px;">
+          Notes on GPU-accelerated motion, source-first UI architecture, and building zero-framework interactive sites.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="cards-3" id="blogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div class="modal-backdrop" id="articleModal">
+    <div class="playground-dialog" style="max-width:740px;">
+      <div class="playground-head">
+        <div>
+          <span class="badge badge-pro" id="artCat">Article</span>
+          <h2 id="artTitle" style="font-family:var(--font-display);font-size:1.45rem;margin-top:0.5rem;"></h2>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="artClose">Close ✕</button>
+      </div>
+      <div style="padding:1.75rem;overflow-y:auto;line-height:1.75;color:var(--fg-secondary);white-space:pre-line;" id="artBody"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('blogGrid');
+      const modal = document.getElementById('articleModal');
+
+      grid.innerHTML = window.RagazaData.blog.map((post) => `
+        <article class="card-surface" style="cursor:pointer;" data-post="${post.id}">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="badge badge-free">${post.category}</span>
+            <span class="mono text-muted" style="font-size:0.76rem;">${post.date} · ${post.readTime}</span>
+          </div>
+          <h2 style="font-family:var(--font-display);font-size:1.32rem;line-height:1.25;">${post.title}</h2>
+          <p class="text-muted" style="font-size:0.9rem;line-height:1.6;">${post.excerpt}</p>
+          <span class="mono" style="margin-top:auto;font-size:0.8rem;color:var(--primary);">Read Article →</span>
+        </article>
+      `).join('');
+
+      grid.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-post]');
+        if (!card) return;
+        const post = window.RagazaData.blog.find((p) => p.id === card.dataset.post);
+        if (!post) return;
+        document.getElementById('artCat').textContent = `${post.category} · ${post.readTime}`;
+        document.getElementById('artTitle').textContent = post.title;
+        document.getElementById('artBody').textContent = post.body;
+        modal.classList.add('open');
+      });
+
+      document.getElementById('artClose').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    });
+  </script>
+</body>
+</html>

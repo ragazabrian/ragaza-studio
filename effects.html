@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Effects Vault — Ragaza Studio</title>
+  <meta name="description" content="Explore, test, and copy interactive HTML, CSS, JavaScript, and Python effects from the Ragaza Studio Vault." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span> Interactive Effects Library</span>
+        <h1 class="section-title" style="font-size:clamp(2.4rem,5vw,4.2rem);margin-top:1rem;">
+          The Ragaza Studio Vault<span class="text-primary">.</span>
+        </h1>
+        <p class="section-lead" style="max-width:680px;">
+          Every card below is live and interactive. Click any effect to launch the full Playground, tune speed &amp; accent colors, and copy pure HTML, CSS, JS, or Python source code.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:2.75rem;">
+      <div class="container">
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="effectSearch" placeholder="Filter effects by name, category, or tag..." />
+          </div>
+          <div style="display:flex;gap:0.45rem;align-items:center;">
+            <button type="button" class="pill-btn active" data-tier="all">All Tiers</button>
+            <button type="button" class="pill-btn" data-tier="free">Free</button>
+            <button type="button" class="pill-btn" data-tier="pro">Pro</button>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="categoryPills"></div>
+        <div class="mono text-muted" id="resultsCount" style="font-size:0.8rem;margin-bottom:1.25rem;"></div>
+        <div class="effects-grid" id="effectsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Effect Playground Modal -->
+  <div class="modal-backdrop" id="playgroundModal">
+    <div class="playground-dialog" role="dialog" aria-modal="true" aria-labelledby="pgTitle">
+      <div class="playground-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.65rem;">
+            <h2 id="pgTitle" style="font-family:var(--font-display);font-size:1.35rem;">Effect Name</h2>
+            <span class="badge badge-free" id="pgTier">FREE</span>
+          </div>
+          <p id="pgDesc" class="text-muted" style="font-size:0.86rem;margin-top:0.2rem;"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="pgCloseBtn">Close ✕</button>
+      </div>
+
+      <div class="playground-body">
+        <div class="playground-stage-wrap">
+          <div class="playground-stage" id="pgStage"></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:0.85rem 1rem;border-radius:12px;background:#0c0c0c;border:1px solid var(--border);font-family:var(--font-mono);font-size:0.76rem;">
+            <label style="display:flex;align-items:center;gap:0.55rem;">
+              <span>Speed <strong id="pgSpeedVal">1.0x</strong></span>
+              <input type="range" id="pgSpeed" min="0.4" max="2.2" step="0.1" value="1" style="accent-color:var(--primary);width:100px;" />
+            </label>
+            <label style="display:flex;align-items:center;gap:0.55rem;">
+              <span>Accent</span>
+              <input type="color" id="pgColor" value="#ff5f00" style="width:28px;height:24px;border:none;background:none;cursor:pointer;" />
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="pgCopyCli">Copy CLI</button>
+          </div>
+        </div>
+
+        <div class="playground-code-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+            <div class="code-tabs" id="pgCodeTabs">
+              <button type="button" class="code-tab active" data-lang="html">HTML</button>
+              <button type="button" class="code-tab" data-lang="css">CSS</button>
+              <button type="button" class="code-tab" data-lang="js">JavaScript</button>
+              <button type="button" class="code-tab" data-lang="python">Python</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="pgCopyCode">Copy Code</button>
+          </div>
+          <pre class="code-block" id="pgCodeBlock"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/demos.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/effects-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal &amp; License — Ragaza Studio</title>
+  <meta name="description" content="Ragaza Studio License Agreement, Terms of Service, Privacy Policy, and Refund Policy." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span> Trust &amp; Licensing</span>
+        <h1 class="section-title" style="font-size:clamp(2.2rem,4.5vw,3.6rem);margin-top:1rem;">
+          Legal &amp; License<span class="text-primary">.</span>
+        </h1>
+        <div class="filter-pills" style="margin-top:1.5rem;margin-bottom:0;" id="legalTabs">
+          <button type="button" class="pill-btn active" data-tab="license">License Agreement</button>
+          <button type="button" class="pill-btn" data-tab="terms">Terms of Service</button>
+          <button type="button" class="pill-btn" data-tab="privacy">Privacy Policy</button>
+          <button type="button" class="pill-btn" data-tab="refund">Refund Policy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:3rem;">
+      <div class="container" style="max-width:820px;">
+        <article class="card-surface" id="legalContent"></article>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    const DOCS = {
+      license: {
+        title: 'Ragaza Studio License Agreement',
+        body: 'All Free effects in Ragaza Studio may be used in personal, open-source, and commercial websites with zero attribution required. Pro and Pro+ licenses grant unlimited commercial client project usage for the licensed individual or team. Redistribution of raw unedited Vault source packs as a competing component marketplace is not permitted.'
+      },
+      terms: {
+        title: 'Terms of Service',
+        body: 'By accessing or using Ragaza Studio, you agree to use the provided HTML, CSS, JavaScript, and Python tools responsibly and in compliance with applicable software licensing laws. Source code is provided "as-is" so you can inspect, modify, and self-host on GitHub Pages or any web server.'
+      },
+      privacy: {
+        title: 'Privacy Policy',
+        body: 'Ragaza Studio runs 100% client-side in your browser. Preferences such as cursor mode, showcase upvotes, and demo sign-in state are stored locally in your browser localStorage and are never sold or shared with third-party trackers.'
+      },
+      refund: {
+        title: 'Refund Policy',
+        body: 'Because Ragaza Studio Pro grants immediate access to downloadable source code, refunds are handled on a case-by-case basis within 14 days if an effect cannot be made to run in a standard modern browser.'
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const content = document.getElementById('legalContent');
+      const tabs = document.getElementById('legalTabs');
+
+      function show(key) {
+        const k = DOCS[key] ? key : 'license';
+        tabs.querySelectorAll('.pill-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === k));
+        content.innerHTML = `
+          <span class="mono text-primary" style="font-size:0.78rem;">EFFECTIVE 2026 · RAGAZA STUDIO</span>
+          <h2 style="font-family:var(--font-display);font-size:1.75rem;">${DOCS[k].title}</h2>
+          <p style="color:var(--fg-secondary);line-height:1.75;">${DOCS[k].body}</p>
+        `;
+      }
+
+      tabs.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        window.location.hash = btn.dataset.tab;
+        show(btn.dataset.tab);
+      });
+
+      const initial = window.location.hash.replace('#', '') || 'license';
+      show(initial);
+    });
+  </script>
+</body>
+</html>

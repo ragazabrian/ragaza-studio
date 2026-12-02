@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Showcase — Ragaza Studio</title>
+  <meta name="description" content="Explore interactive websites and creative experiments built by the Ragaza Studio community." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem;">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Built With Ragaza Studio</span>
+          <h1 class="section-title" style="font-size:clamp(2.4rem,5vw,4.2rem);margin-top:1rem;">
+            Community Showcase<span class="text-primary">.</span>
+          </h1>
+          <p class="section-lead" style="max-width:620px;">
+            Upvote your favorite launches, inspect the motion stack, or submit your own GitHub Pages build to the wall.
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary magnetic" id="openSubmitBtn">+ Submit Your Build</button>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:3rem;">
+      <div class="container">
+        <div class="cards-3" id="communityGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Build Modal -->
+  <div class="modal-backdrop" id="submitModal">
+    <div class="cmd-dialog" style="padding:2rem;">
+      <h2 style="font-family:var(--font-display);font-size:1.5rem;margin-bottom:1rem;">Submit to Ragaza Showcase</h2>
+      <form id="submitBuildForm" style="display:flex;flex-direction:column;gap:0.9rem;">
+        <div class="field"><label for="sbTitle">Project Title</label><input id="sbTitle" required placeholder="e.g. Kinetic Portfolio 2026" /></div>
+        <div class="field"><label for="sbAuthor">GitHub Handle</label><input id="sbAuthor" required placeholder="@username" /></div>
+        <div class="field"><label for="sbSummary">What effects did you use?</label><textarea id="sbSummary" rows="3" required placeholder="Ribbon Drift, Split Letter Roll, and ⌘K Command Menu..."></textarea></div>
+        <div style="display:flex;justify-content:flex-end;gap:0.65rem;margin-top:0.5rem;">
+          <button type="button" class="btn btn-secondary" id="closeSubmitBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish to Wall</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('communityGrid');
+      const modal = document.getElementById('submitModal');
+      const savedLikes = JSON.parse(localStorage.getItem('ragaza_likes') || '{}');
+      const customItems = JSON.parse(localStorage.getItem('ragaza_community_custom') || '[]');
+      let items = [...customItems, ...window.RagazaData.community];
+
+      function render() {
+        grid.innerHTML = items.map((item) => {
+          const liked = Boolean(savedLikes[item.id]);
+          const count = item.likes + (liked ? 1 : 0);
+          return `
+            <article class="card-surface">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-pro">${item.tag}</span>
+                <span class="mono text-muted" style="font-size:0.78rem;">${item.author}</span>
+              </div>
+              <h2 style="font-family:var(--font-display);font-size:1.3rem;">${item.title}</h2>
+              <p class="text-muted" style="font-size:0.9rem;line-height:1.6;">${item.summary}</p>
+              <div style="margin-top:auto;padding-top:0.75rem;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);">
+                <button type="button" class="pill-btn ${liked ? 'active' : ''}" data-like="${item.id}">▲ ${count}</button>
+                <a href="effects.html" class="mono" style="font-size:0.78rem;color:var(--primary);">Explore Stack →</a>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-like]');
+        if (!btn) return;
+        const id = btn.dataset.like;
+        savedLikes[id] = !savedLikes[id];
+        localStorage.setItem('ragaza_likes', JSON.stringify(savedLikes));
+        render();
+      });
+
+      document.getElementById('openSubmitBtn').addEventListener('click', () => modal.classList.add('open'));
+      document.getElementById('closeSubmitBtn').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+      document.getElementById('submitBuildForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entry = {
+          id: 'custom-' + Date.now(),
+          title: document.getElementById('sbTitle').value.trim(),
+          author: document.getElementById('sbAuthor').value.trim(),
+          tag: 'Community Build',
+          likes: 1,
+          summary: document.getElementById('sbSummary').value.trim()
+        };
+        customItems.unshift(entry);
+        localStorage.setItem('ragaza_community_custom', JSON.stringify(customItems));
+        items = [...customItems, ...window.RagazaData.community];
+        render();
+        modal.classList.remove('open');
+        e.target.reset();
+        window.Ragaza.toast('Your build is live on the showcase wall!');
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

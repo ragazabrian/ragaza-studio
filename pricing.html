@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Ragaza Studio</title>
+  <meta name="description" content="Simple, source-first pricing for Ragaza Studio Starter, Pro, and Pro+ agency plans." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main>
+    <section class="page-hero">
+      <div class="container" style="text-align:center;">
+        <span class="eyebrow"><span class="dot"></span> Transparent Licensing</span>
+        <h1 class="section-title" style="font-size:clamp(2.4rem,5vw,4.2rem);margin-top:1rem;">
+          Two Plans. Every Moment Covered<span class="text-primary">.</span>
+        </h1>
+        <p class="section-lead" style="max-width:620px;margin-inline:auto;">
+          Own the source code forever. Ship unlimited client websites with zero runtime fees.
+        </p>
+        <div style="margin-top:2rem;">
+          <div class="billing-toggle" data-billing-toggle>
+            <button type="button" class="billing-btn active" data-plan="quarterly">Quarterly</button>
+            <button type="button" class="billing-btn" data-plan="yearly">Yearly <span class="text-primary" style="font-size:0.75rem;">Save 27%</span></button>
+            <button type="button" class="billing-btn" data-plan="lifetime">Lifetime</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="checkout" style="padding-top:3rem;">
+      <div class="container">
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <div>
+              <span class="badge badge-free">Free Forever</span>
+              <h2 style="font-family:var(--font-display);font-size:1.55rem;margin-top:0.85rem;">Starter</h2>
+              <p class="text-muted" style="font-size:0.9rem;">Essential motion primitives for solo devs.</p>
+            </div>
+            <div><span class="price-amount">$0</span><span class="price-period">/forever</span></div>
+            <ul class="feature-list">
+              <li>70+ free interactive effects</li>
+              <li>Pure HTML, CSS, Vanilla JS &amp; Python CLI</li>
+              <li>GitHub Pages deployment workflow</li>
+              <li>MIT-friendly commercial license</li>
+            </ul>
+            <a href="effects.html" class="btn btn-secondary magnetic">Browse Free Vault</a>
+          </article>
+
+          <article class="pricing-card featured">
+            <div>
+              <span class="badge badge-pro">Most Popular</span>
+              <h2 style="font-family:var(--font-display);font-size:1.55rem;margin-top:0.85rem;">Pro</h2>
+              <p class="text-muted" style="font-size:0.9rem;">All 180+ interaction effects &amp; shaders.</p>
+            </div>
+            <div>
+              <span class="price-amount" data-price-quarterly="$27" data-price-yearly="$79" data-price-lifetime="$149">$27</span>
+              <span class="price-period" data-period-label>/quarter</span>
+            </div>
+            <ul class="feature-list">
+              <li>All 180+ interactive effects</li>
+              <li>WebGL/Canvas ribbons, 3D sliders &amp; iris wipes</li>
+              <li>Unlimited commercial client launches</li>
+              <li>Continuous monthly effect drops</li>
+            </ul>
+            <button type="button" class="btn btn-primary magnetic" data-buy="Ragaza Studio Pro">Choose Pro</button>
+          </article>
+
+          <article class="pricing-card">
+            <div>
+              <span class="badge badge-pro">Agency Suite</span>
+              <h2 style="font-family:var(--font-display);font-size:1.55rem;margin-top:0.85rem;">Pro +</h2>
+              <p class="text-muted" style="font-size:0.9rem;">Full templates, team seats &amp; priority craft.</p>
+            </div>
+            <div>
+              <span class="price-amount" data-price-quarterly="$49" data-price-yearly="$139" data-price-lifetime="$249">$49</span>
+              <span class="price-period" data-period-label>/quarter</span>
+            </div>
+            <ul class="feature-list">
+              <li>Everything in Ragaza Studio Pro</li>
+              <li>All multi-page agency &amp; SaaS templates</li>
+              <li>Up to 10 team seats included</li>
+              <li>Priority Discord &amp; custom motion requests</li>
+            </ul>
+            <button type="button" class="btn btn-secondary magnetic" data-buy="Ragaza Studio Pro+">Choose Pro +</button>
+          </article>
+        </div>
+
+        <!-- Comparison Table -->
+        <div style="margin-top:4.5rem;">
+          <h2 class="section-title" style="font-size:2rem;margin-bottom:1.5rem;">Compare Plans</h2>
+          <div class="compare-table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th>Starter ($0)</th>
+                  <th>Pro</th>
+                  <th>Pro +</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Source-first HTML, CSS, JS &amp; Python</td><td>70+ effects</td><td>180+ effects</td><td>180+ effects + Kits</td></tr>
+                <tr><td>Commercial client websites</td><td>Yes</td><td>Unlimited</td><td>Unlimited</td></tr>
+                <tr><td>Canvas &amp; 3D interactive scenes</td><td>Selected</td><td>Full access</td><td>Full access</td></tr>
+                <tr><td>Multi-page Studio Templates</td><td>1 starter</td><td>1 starter</td><td>All templates</td></tr>
+                <tr><td>Team seats</td><td>1</td><td>1</td><td>Up to 10</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Demo Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="cmd-dialog" style="padding:2rem;">
+      <span class="badge badge-pro">Demo Checkout</span>
+      <h2 id="coPlanName" style="font-family:var(--font-display);font-size:1.6rem;margin-top:0.75rem;">Ragaza Studio Pro</h2>
+      <p class="text-muted" style="font-size:0.9rem;margin:0.5rem 0 1.25rem;">Enter your email to activate your demo Pro license in this browser session.</p>
+      <form id="coForm" style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="field">
+          <label for="coEmail">Work Email</label>
+          <input type="email" id="coEmail" required placeholder="you@ragazastudio.com" />
+        </div>
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+          <button type="button" class="btn btn-secondary" id="coCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Activate Demo License</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('checkoutModal');
+      const planTitle = document.getElementById('coPlanName');
+      document.querySelectorAll('[data-buy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          planTitle.textContent = btn.dataset.buy;
+          modal.classList.add('open');
+        });
+      });
+      document.getElementById('coCancel').addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.getElementById('coForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        localStorage.setItem('ragaza_plan', planTitle.textContent);
+        modal.classList.remove('open');
+        window.Ragaza.toast(`Activated ${planTitle.textContent} (Demo)!`);
+      });
+    });
+  </script>
+</body>
+</html>

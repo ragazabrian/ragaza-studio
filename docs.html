@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Ragaza Studio</title>
+  <meta name="description" content="Official Ragaza Studio documentation: installation, Python CLI, motion tuning tokens, and GitHub Pages deployment." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <div id="site-nav-mount"></div>
+
+  <main class="container docs-layout">
+    <aside class="docs-sidebar" aria-label="Documentation sections">
+      <div class="docs-nav-group">
+        <h4>Getting Started</h4>
+        <a href="#overview" class="active">Overview</a>
+        <a href="#installation">Installation</a>
+        <a href="#cli">Python CLI</a>
+      </div>
+      <div class="docs-nav-group">
+        <h4>Architecture</h4>
+        <a href="#tuning">Motion &amp; Theme Tuning</a>
+        <a href="#dependencies">Zero Dependencies</a>
+        <a href="#github-pages">GitHub Pages Preview</a>
+      </div>
+      <div class="docs-nav-group">
+        <h4>Licensing</h4>
+        <a href="legal.html#license">License Agreement →</a>
+      </div>
+    </aside>
+
+    <article class="docs-article">
+      <section id="overview">
+        <span class="eyebrow"><span class="dot"></span> Documentation v3.0</span>
+        <h1 class="section-title" style="font-size:clamp(2.2rem,4.5vw,3.5rem);margin-top:1rem;">
+          Ragaza Studio Docs<span class="text-primary">.</span>
+        </h1>
+        <p class="section-lead">
+          Ragaza Studio is a source-first interaction library authored in pure HTML5, CSS3, Vanilla JavaScript, and Python tooling—zero TSX or bundler required.
+        </p>
+      </section>
+
+      <section id="installation">
+        <h2>Installation</h2>
+        <p>Clone the repository and run the included Python local preview server or open any HTML page directly:</p>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:0.4rem;">
+          <button type="button" class="btn btn-secondary btn-sm" data-copy="git clone https://github.com/YOUR_USERNAME/ragaza-studio.git && cd ragaza-studio && python3 scripts/dev_server.py">Copy</button>
+        </div>
+        <pre class="code-block">git clone https://github.com/YOUR_USERNAME/ragaza-studio.git
+cd ragaza-studio
+python3 scripts/dev_server.py
+# → Live preview running at http://localhost:8080</pre>
+      </section>
+
+      <section id="cli">
+        <h2>Python CLI Tooling</h2>
+        <p>Use <code>scripts/ragaza_cli.py</code> to list available effects, scaffold standalone HTML/CSS/JS bundles into your project, or audit internal links before pushing to GitHub.</p>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:0.4rem;">
+          <button type="button" class="btn btn-secondary btn-sm" data-copy="python3 scripts/ragaza_cli.py list">Copy</button>
+        </div>
+        <pre class="code-block"># List all registered effects in the Vault
+python3 scripts/ragaza_cli.py list
+
+# Export a standalone HTML/CSS/JS starter for any effect
+python3 scripts/ragaza_cli.py add ribbon-drift
+
+# Verify all internal HTML page links for GitHub Pages
+python3 scripts/ragaza_cli.py check-links</pre>
+      </section>
+
+      <section id="tuning">
+        <h2>Motion &amp; Theme Tuning</h2>
+        <p>All Ragaza Studio visual tokens live in <code>css/tokens.css</code>. Override <code>--primary</code>, <code>--bg</code>, or <code>--ease-out-expo</code> to align the entire site with your brand identity in seconds.</p>
+        <pre class="code-block">:root {
+  --bg: #111111;
+  --primary: #ff5f00;
+  --primary-hover: #ff9253;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}</pre>
+      </section>
+
+      <section id="dependencies">
+        <h2>Dependency-Honest Architecture</h2>
+        <p>Every interaction—from the 60fps hero shader canvas and magnetic cursor to the ⌘K command palette and 3D orbital sliders—is built on standard browser APIs with zero framework lock-in and automatic <code>prefers-reduced-motion</code> support.</p>
+      </section>
+
+      <section id="github-pages" style="border-bottom:none;">
+        <h2>GitHub Pages Live Preview</h2>
+        <p>This repository ships with <code>.nojekyll</code> and <code>.github/workflows/deploy.yml</code>. Push to your <code>main</code> branch, enable <strong>Settings → Pages → GitHub Actions</strong>, and your entire multi-page Ragaza Studio website publishes live automatically.</p>
+        <pre class="code-block">git init
+git add .
+git commit -m "Initial Ragaza Studio release"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/ragaza-studio.git
+git push -u origin main</pre>
+      </section>
+    </article>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/effects-data.js"></script>
+  <script src="js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const links = [...document.querySelectorAll('.docs-sidebar a[href^="#"]')];
+      const sections = links.map((l) => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 140;
+        let current = sections[0]?.id;
+        sections.forEach((sec) => { if (sec.offsetTop <= y) current = sec.id; });
+        links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === `#${current}`));
+      }, { passive: true });
+    });
+  </script>
+</body>
+</html>
