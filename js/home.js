@@ -115,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-why-tab]').forEach((b) => {
     b.addEventListener('click', () => selectWhyTab(Number(b.dataset.whyTab)));
   });
+  window.RagazaSelectWhyTab = selectWhyTab;
   selectWhyTab(0);
 
   // 3. Section 2 (#explain-vault) — Scroll-Scrubbed Word-by-Word Reveal

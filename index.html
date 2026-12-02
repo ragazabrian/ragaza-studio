@@ -85,6 +85,9 @@
       <div class="why-stage-grid reveal">
         <div class="why-copy-card">
           <div>
+            <div style="height:3px;width:100%;background:rgba(17,17,17,0.1);border-radius:99px;overflow:hidden;margin-bottom:1.1rem;">
+              <div id="whyProgressBar" style="height:100%;width:12%;background:var(--primary);transition:width 0.1s linear;"></div>
+            </div>
             <span class="mono text-primary" id="whyStepNum" style="font-size:0.8rem;">01 / 03</span>
             <h3 class="type-h2" id="whyTitle" style="margin-top:0.75rem;color:var(--ink);">Every moment, already built.</h3>
             <p class="type-body" id="whyDesc" style="margin-top:1rem;color:#4a4a4a;">
@@ -173,7 +176,11 @@
 
       <div class="moments-grid" id="featuredMomentsGrid"></div>
 
-      <div style="margin-top:3.25rem;">
+      <div style="max-width:340px;margin:2rem auto 0;height:3px;background:rgba(255,255,255,0.12);border-radius:99px;overflow:hidden;">
+        <div id="exploreProgressBar" style="height:100%;width:15%;background:var(--primary);transition:width 0.1s linear;"></div>
+      </div>
+
+      <div style="margin-top:2.5rem;">
         <a href="effects.html" class="hx-btn btn-primary btn-lg">
           <span class="split-roll">Browse All Effects</span>
         </a>

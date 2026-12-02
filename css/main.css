@@ -589,6 +589,9 @@ button:hover > .split-roll .char {
    ========================================================================== */
 .explain-section {
   background: #111111;
+  min-height: 88svh;
+  display: flex;
+  align-items: center;
   padding-block: clamp(5rem, 9vw, 9rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -691,6 +694,24 @@ button:hover > .split-roll .char {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.75rem;
   margin-top: clamp(3rem, 5vw, 4.5rem);
+}
+
+.moments-grid.moments-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.75rem;
+  width: max-content;
+  margin-top: clamp(2.25rem, 3.5vw, 3.25rem);
+  will-change: transform;
+}
+
+.moments-grid.moments-rail .moment-card {
+  width: min(560px, 72vw);
+  flex-shrink: 0;
+}
+
+#explore-the-effects {
+  overflow-x: clip;
 }
 
 .moment-card {

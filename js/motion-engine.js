@@ -1,7 +1,7 @@
 /* ==========================================================================
    Ragaza Studio — Motion Engine
-   Lenis Smooth Scroll + GSAP 3 ScrollTrigger Choreography + FPS/Scroll HUD
-   + Circular Aperture Page Transitions
+   Lenis Smooth Scroll + GSAP 3 ScrollTrigger Pinned Sections + Horizontal Rail
+   + Live FPS/Scroll HUD + Circular Aperture Page Transitions
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -30,56 +30,102 @@ document.addEventListener('DOMContentLoaded', () => {
     window.RagazaLenis = lenis;
   }
 
-  // 2. GSAP 3 + ScrollTrigger Motion Choreography
-  if (!reduced && typeof window.gsap !== 'undefined') {
+  // 2. GSAP 3 + ScrollTrigger Pinned Choreography
+  if (!reduced && typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined') {
     const gsap = window.gsap;
-    if (typeof window.ScrollTrigger !== 'undefined') {
-      gsap.registerPlugin(window.ScrollTrigger);
-    }
+    const ScrollTrigger = window.ScrollTrigger;
+    gsap.registerPlugin(ScrollTrigger);
 
-    // Staggered Hero Intro
+    // Hero Staggered Intro
     const heroTargets = document.querySelectorAll('.hero-v3-left h1, .hero-v3-right p, .hero-btn-row');
     if (heroTargets.length) {
       gsap.from(heroTargets, {
-        y: 38,
+        y: 42,
         opacity: 0,
         duration: 1.05,
         stagger: 0.14,
         ease: 'power4.out',
-        delay: sessionStorage.getItem('ragaza_v3_loader') === '1' ? 0.12 : 0.75
+        delay: sessionStorage.getItem('ragaza_v3_loader') === '1' ? 0.1 : 0.72
       });
     }
 
-    // ScrollTrigger Staggered Risk-vs-Fix Rows
-    if (typeof window.ScrollTrigger !== 'undefined') {
-      const pfRows = document.querySelectorAll('#pfRows .pf-row');
-      if (pfRows.length) {
-        gsap.from(pfRows, {
-          y: 26,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#pfRows', start: 'top 82%', once: true }
+    // Desktop-only Pinned ScrollTrigger Sections (clean vertical flow on mobile)
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1025px)', () => {
+      // A. Pinned #why 3-Phase Pillar Scrub
+      const whySec = document.getElementById('why');
+      const whyBar = document.getElementById('whyProgressBar');
+      if (whySec && typeof window.RagazaSelectWhyTab === 'function') {
+        let lastTab = 0;
+        ScrollTrigger.create({
+          trigger: whySec,
+          start: 'top top',
+          end: '+=150%',
+          pin: true,
+          scrub: 0.4,
+          onUpdate: (self) => {
+            if (whyBar) whyBar.style.width = `${(self.progress * 100).toFixed(1)}%`;
+            const tabIdx = self.progress < 0.34 ? 0 : self.progress < 0.68 ? 1 : 2;
+            if (tabIdx !== lastTab) {
+              lastTab = tabIdx;
+              window.RagazaSelectWhyTab(tabIdx);
+            }
+          }
         });
       }
 
-      // Subtle Parallax Elevation on Featured Moment Cards
-      document.querySelectorAll('.moment-card').forEach((card, idx) => {
-        gsap.fromTo(
-          card,
-          { y: idx % 2 === 0 ? 24 : 44 },
-          {
-            y: idx % 2 === 0 ? -12 : 12,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: 0.8
+      // B. Pinned #explain-vault Word-by-Word Scrub
+      const explainSec = document.getElementById('explain-vault');
+      const scrubWords = document.querySelectorAll('#scrubParagraph .scrub-word');
+      if (explainSec && scrubWords.length) {
+        ScrollTrigger.create({
+          trigger: explainSec,
+          start: 'top top',
+          end: '+=120%',
+          pin: true,
+          scrub: 0.5,
+          onUpdate: (self) => {
+            const litCount = Math.floor(self.progress * scrubWords.length);
+            scrubWords.forEach((sp, i) => sp.classList.toggle('lit', i <= litCount));
+          }
+        });
+      }
+
+      // C. Pinned Horizontal Showcase Rail (#explore-the-effects)
+      const exploreSec = document.getElementById('explore-the-effects');
+      const rail = document.getElementById('featuredMomentsGrid');
+      const railBar = document.getElementById('exploreProgressBar');
+      if (exploreSec && rail) {
+        rail.classList.add('moments-rail');
+        const getScrollAmt = () => Math.max(0, rail.scrollWidth - exploreSec.clientWidth + 120);
+        gsap.to(rail, {
+          x: () => -getScrollAmt(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: exploreSec,
+            start: 'top top',
+            end: () => `+=${Math.max(900, getScrollAmt() * 1.15)}`,
+            pin: true,
+            scrub: 0.9,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (railBar) railBar.style.width = `${(self.progress * 100).toFixed(1)}%`;
             }
           }
-        );
+        });
+      }
+    });
+
+    // Staggered Risk-vs-Fix Rows (All viewports)
+    const pfRows = document.querySelectorAll('#pfRows .pf-row');
+    if (pfRows.length) {
+      gsap.from(pfRows, {
+        y: 26,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#pfRows', start: 'top 82%', once: true }
       });
     }
   }
